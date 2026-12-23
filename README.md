@@ -4,8 +4,6 @@ Claude Code plugin ที่ตั้งค่า AI Software House ให้โ
 
 ## ติดตั้ง (ครั้งเดียวต่อเครื่อง)
 
-repo นี้เป็น private: เครื่องที่ติดตั้งต้องมีสิทธิ์อ่าน repo และมี git credential ของ github.com อยู่แล้ว (SSH key หรือ `gh auth login` แล้ว `gh auth setup-git`)
-
 ในช่อง prompt ของ Claude Code (terminal):
 
 ```
