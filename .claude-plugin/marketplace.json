@@ -1,0 +1,6 @@
+{
+  "name": "ai-office",
+  "description": "AI Software House สำหรับ Claude Code: ตั้งค่าทีม agent และ workflow ให้โปรเจกต์ด้วยคำสั่งเดียว",
+  "owner": { "name": "sarawutkob11-kob" },
+  "plugins": [{ "name": "ai-office", "source": "./" }]
+}
