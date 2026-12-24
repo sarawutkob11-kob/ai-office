@@ -28,7 +28,14 @@ claude plugin install ai-office --marketplace sarawutkob11-kob/ai-office
 /ai-office:setup
 ```
 
-ทำจนจบโดยไม่ถาม แล้วสรุปสิ่งที่สร้างและรายการ `TODO: ตรวจสอบ` ถ้าอยากเลือกเองทุกข้อ ใช้ `/ai-office:setup ถามก่อน`
+ทำจนจบโดยไม่ถาม แล้วสรุปสิ่งที่สร้างและรายการ `TODO: ตรวจสอบ` และตั้งให้ Claude ถามก่อน `git commit` / `git push` ใน `.claude/settings.json` ของโปรเจกต์
+
+| คำสั่ง | ใช้เมื่อ |
+|---|---|
+| `/ai-office:setup` | ตั้งค่าโปรเจกต์ใหม่ |
+| `/ai-office:setup ถามก่อน` | ตั้งค่าโดยเลือกเองทุกข้อ |
+| `/ai-office:setup เพิ่ม debugger` | เพิ่ม agent เสริม (`debugger`, `refactorer`, `security-auditor`, `performance-engineer`) |
+| `/ai-office:setup อัปเดต` | ดึงแม่แบบใหม่เข้าโปรเจกต์ที่ตั้งค่าไว้แล้ว (แสดงส่วนที่ต่างและถามก่อน) |
 
 หลังตั้งค่า ให้เปิด session ใหม่ (agent และ `CLAUDE.md` ที่เพิ่งสร้างจะโหลดตอนเริ่ม session)
 
@@ -37,3 +44,11 @@ claude plugin install ai-office --marketplace sarawutkob11-kob/ai-office
 ```
 /plugin marketplace update ai-office
 ```
+
+จากนั้นรัน `/ai-office:setup อัปเดต` ในแต่ละโปรเจกต์ที่ตั้งค่าไว้แล้ว
+
+## สำหรับผู้พัฒนา
+
+- แม่แบบอยู่ใน `templates/` แก้ที่นั่น ส่วน `commands/setup.md` มีเฉพาะขั้นตอน
+- ทุกครั้งที่ปล่อยเวอร์ชันใหม่ ให้เพิ่มเลข `version` ใน `.claude-plugin/plugin.json` ไม่อย่างนั้นผู้ใช้จะไม่ได้ของใหม่
+- ตรวจก่อนปล่อยด้วย `claude plugin validate .`
