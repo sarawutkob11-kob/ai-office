@@ -41,11 +41,16 @@ claude plugin install ai-office --marketplace sarawutkob11-kob/ai-office
 
 ## อัปเดต
 
+จาก shell:
+
 ```
-/plugin marketplace update ai-office
+claude plugin marketplace update ai-office
+claude plugin update ai-office@ai-office
 ```
 
-จากนั้นรัน `/ai-office:setup อัปเดต` ในแต่ละโปรเจกต์ที่ตั้งค่าไว้แล้ว
+ปิดแล้วเปิด Claude Code ใหม่ จากนั้นรัน `/ai-office:setup อัปเดต` ในแต่ละโปรเจกต์ที่ตั้งค่าไว้แล้ว
+
+ถ้า `claude plugin list` แสดงเป็น `ai-office@synced` แปลว่า plugin ซิงก์มาจากบัญชี Claude คำสั่งข้างบนใช้กับตัวนั้นไม่ได้ ให้อัปเดตจากที่ที่เพิ่ม plugin ไว้
 
 ## สำหรับผู้พัฒนา
 
