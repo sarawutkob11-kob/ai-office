@@ -34,7 +34,7 @@ claude plugin install ai-office --marketplace sarawutkob11-kob/ai-office
 |---|---|
 | `/ai-office:setup` | ตั้งค่าโปรเจกต์ใหม่ |
 | `/ai-office:setup ถามก่อน` | ตั้งค่าโดยเลือกเองทุกข้อ |
-| `/ai-office:setup เพิ่ม debugger` | เพิ่ม agent เสริม (`debugger`, `refactorer`, `security-auditor`, `performance-engineer`) |
+| `/ai-office:setup เพิ่ม debugger` | เพิ่ม agent เสริม (`debugger`, `refactorer`, `security-auditor`, `performance-engineer`, `release-engineer`, `support-engineer`) |
 | `/ai-office:setup อัปเดต` | ดึงแม่แบบใหม่เข้าโปรเจกต์ที่ตั้งค่าไว้แล้ว (แสดงส่วนที่ต่างและถามก่อน) |
 
 หลังตั้งค่า ให้เปิด session ใหม่ (agent และ `CLAUDE.md` ที่เพิ่งสร้างจะโหลดตอนเริ่ม session)

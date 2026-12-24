@@ -19,7 +19,7 @@ argument ของคำสั่ง: $ARGUMENTS
 
 ## แม่แบบ
 อยู่ใน `${CLAUDE_PLUGIN_ROOT}/templates/` (อ่านอย่างเดียว ห้ามแก้ในโฟลเดอร์นี้):
-- `agents/`: agent หลัก `pm`, `architect`, `developer`, `qa-tester`, `code-reviewer`, `bug-hunter` และ agent เสริม `debugger`, `refactorer`, `security-auditor`, `performance-engineer`
+- `agents/`: agent หลัก `pm`, `architect`, `developer`, `qa-tester`, `code-reviewer`, `bug-hunter` และ agent เสริม `debugger`, `refactorer`, `security-auditor`, `performance-engineer`, `release-engineer`, `support-engineer`
 - `CLAUDE.md` และ `docs/` (`spec.md`, `design.md`, `tasks.md`, `review.md`)
 - `claude-md-extras.md`: ส่วนเพิ่มของ agent เสริมและกฎเสริม ไม่คัดลอกไปที่โปรเจกต์
 
@@ -44,7 +44,7 @@ argument ของคำสั่ง: $ARGUMENTS
 | Test ชุดอื่น (ข้อ 4) | กรอกเฉพาะเมื่อเจอในโปรเจกต์จริง ไม่เจอก็ลบบรรทัดนั้น |
 | model / advisor (ข้อ 5) | ข้าม ไม่ตั้งค่า |
 | ถามก่อน commit/push (ข้อ 5) | ใส่ใน `.claude/settings.json` ของโปรเจกต์ รวมกับค่าเดิม ถ้าไฟล์เดิมอ่านเป็น JSON ไม่ได้ให้ข้ามและแจ้งในสรุป |
-| agent เสริม | ไม่สร้าง (agent ยิ่งเยอะยิ่งกิน token ทุก session) บอกในสรุปว่าเพิ่มทีหลังได้ด้วย `/ai-office:setup เพิ่ม debugger` |
+| agent เสริม | ไม่สร้าง (agent ยิ่งเยอะยิ่งกิน token ทุก session) บอกในสรุปว่าเพิ่มทีหลังได้ด้วย `/ai-office:setup เพิ่ม debugger` และแนะนำ `release-engineer` กับ `support-engineer` ถ้าโปรเจกต์มีการส่งมอบให้ผู้ใช้จริง |
 | กฎเสริมของหัวหน้า | ใส่ "งานคู่ขนาน" และ "แจ้งเตือนเมื่อรออนุมัติ" ส่วน "Test ชุดอื่น" ใส่เฉพาะเมื่อกรอกบรรทัด Test ชุดอื่นได้ |
 
 กฎที่ยังใช้แม้ไม่ถาม: ห้ามเขียนทับหรือลบไฟล์เดิม ห้าม commit/push ห้ามอ่าน secret และถ้าเจอสิ่งที่ทำต่อแล้วอาจเสียหาย (เช่น ต้องเขียนทับไฟล์) ให้ข้ามสิ่งนั้นและแจ้งในสรุป ไม่ต้องหยุดถาม
@@ -54,7 +54,7 @@ argument ของคำสั่ง: $ARGUMENTS
 ## ขั้นตอน
 0. **ตรวจสภาพแวดล้อมก่อน** (อ่านอย่างเดียว):
    - ระบบปฏิบัติการและ shell ที่ใช้ (Windows / macOS / Linux)
-   - มี `~/.claude/agents/` และ agent ชื่อซ้ำกับ 6 ตัวนี้ (หรือ 4 ตัวในส่วนเสริม) อยู่แล้วหรือไม่ (ถ้ามี อาจเป็นของ ai-office เวอร์ชันเก่าหรือของโปรเจกต์อื่น)
+   - มี `~/.claude/agents/` และ agent ชื่อซ้ำกับ 6 ตัวนี้ (หรือ 6 ตัวในส่วนเสริม) อยู่แล้วหรือไม่ (ถ้ามี อาจเป็นของ ai-office เวอร์ชันเก่าหรือของโปรเจกต์อื่น)
    - โปรเจกต์มี `CLAUDE.md` / `.claude/CLAUDE.md`, โฟลเดอร์ `docs/` และ `tests/` อยู่แล้วหรือไม่ และใช้ทำอะไร
    - แล้วสรุปให้ผมดูก่อนลงมือสร้างอะไร
 1. คัดลอก agent หลัก 6 ไฟล์จาก `templates/agents/` โดยถามผมก่อนว่าจะวางที่ไหน:
@@ -90,7 +90,7 @@ argument ของคำสั่ง: $ARGUMENTS
 ## Model
 - หัวหน้า (session หลัก), pm, developer, qa-tester: sonnet
 - architect, code-reviewer, bug-hunter, debugger, advisor: opus (debugger รับช่วงหลัง developer ที่ใช้ opus แก้ไม่ผ่าน)
-- agent เสริมที่เหลือ (refactorer, security-auditor, performance-engineer): sonnet
+- agent เสริมที่เหลือ (refactorer, security-auditor, performance-engineer, release-engineer, support-engineer): sonnet
 - ยก developer เป็น opus เมื่อแก้บั๊กเดิมไม่ผ่านครบ 2 รอบ หรือ task แตะ thread, concurrency, event loop หนัก (กฎนี้อยู่ใน Workflow ข้อ 4 ของ `CLAUDE.md` แล้ว)
 
 ## กฎ
@@ -101,7 +101,7 @@ argument ของคำสั่ง: $ARGUMENTS
 
 ## ส่วนเสริม (ไม่บังคับ ถามผมก่อนว่าจะเอาไหม)
 agent เสริมที่เพิ่มทีหลังได้ตามลักษณะโปรเจกต์ (ไม่อยู่ใน workflow หลัก):
-`debugger` (หาสาเหตุรากของบั๊กที่รู้อาการ), `refactorer` (จัดโครงสร้างโดยไม่เปลี่ยนพฤติกรรม ต้องมี test ผ่านก่อน), `security-auditor` (ตรวจช่องโหว่ อ่านอย่างเดียว), `performance-engineer` (วัดก่อนแก้ ทำงานจากตัวเลข)
+`debugger` (หาสาเหตุรากของบั๊กที่รู้อาการ), `refactorer` (จัดโครงสร้างโดยไม่เปลี่ยนพฤติกรรม ต้องมี test ผ่านก่อน), `security-auditor` (ตรวจช่องโหว่ อ่านอย่างเดียว), `performance-engineer` (วัดก่อนแก้ ทำงานจากตัวเลข), `release-engineer` (เตรียมปล่อยเวอร์ชันและแผนย้อนกลับ ไม่ปล่อยเอง), `support-engineer` (รับและแยกเรื่องที่ลูกค้าแจ้งหลังส่งมอบ ไม่แก้โค้ด)
 agent ยิ่งเยอะ description ยิ่งกิน token ทุก session จึงเพิ่มเท่าที่ใช้จริง
 - เนื้อหาเต็มอยู่ใน `templates/agents/` เป็นแม่แบบกลางที่อ่านข้อมูลเฉพาะโปรเจกต์จาก `CLAUDE.md` (ข้อมูลโปรเจกต์, จุดเสี่ยง, กฎเฉพาะโปรเจกต์) จึงสร้างได้ตามนั้นเลย
 - สร้างเฉพาะตัวที่ผมตอบว่าเอา วางที่เดียวกับ agent หลัก (ข้อ 1) ถ้าโปรเจกต์มีจุดเฉพาะที่ควรเพิ่ม (เช่น ไฟล์หลัก, เอกสารที่ต้องอ่าน, จุดที่เจอบ่อย) ให้เพิ่มเป็นข้อท้ายหัวข้อ "จุดที่ควรสงสัยก่อน / จุดที่ต้องระวัง / จุดที่ควรดู" ได้ แต่ห้ามตัดโครงขั้นตอนและกฎทั่วไป และแสดงส่วนที่เพิ่มให้ผมดูก่อนสร้าง
@@ -113,7 +113,7 @@ agent ยิ่งเยอะ description ยิ่งกิน token ทุก
 - **แจ้งเตือนเมื่อรออนุมัติ**: ส่ง push notification ทุกครั้งที่ถึงจุดอนุมัติหรือต้องให้ผมตัดสินใจ เหมาะเมื่อผมปล่อยให้ agent ทำงานยาวโดยไม่เฝ้า (ถึงมือถือเฉพาะเมื่อเชื่อม Remote Control อยู่)
 
 ## โหมดเพิ่ม agent เสริม
-1. ชื่อที่รับ: `debugger`, `refactorer`, `security-auditor`, `performance-engineer` (ใส่หลายชื่อได้) ชื่ออื่นให้บอกตัวเลือกแล้วหยุด
+1. ชื่อที่รับ: `debugger`, `refactorer`, `security-auditor`, `performance-engineer`, `release-engineer`, `support-engineer` (ใส่หลายชื่อได้) ชื่ออื่นให้บอกตัวเลือกแล้วหยุด
 2. หาว่า agent หลักของ ai-office อยู่ที่ไหน (`.claude/agents/` หรือ `~/.claude/agents/`) และ `CLAUDE.md` มีหัวข้อ "AI Software House" ไหม ถ้าไม่มีทั้งสองอย่าง ให้บอกผมว่าต้องรัน `/ai-office:setup` ก่อน แล้วหยุด
 3. คัดลอก agent ไปที่เดียวกับ agent หลัก ปรับให้ตรงกับที่ติดตั้งไว้ (`PowerShell`, path ของ `docs/`, โฟลเดอร์ test) ถ้ามีไฟล์อยู่แล้วให้ข้ามและแจ้ง
 4. เพิ่มส่วนที่เกี่ยวข้องจาก `templates/claude-md-extras.md` ลงใน `CLAUDE.md` กรอก `<ตัวแทน>` ให้ครบ ห้ามเพิ่มซ้ำ ถ้า `CLAUDE.md` เป็นเวอร์ชันเก่าจนไม่มีบรรทัดที่ต้องแทน ให้แนะนำ `/ai-office:setup อัปเดต` ก่อน
