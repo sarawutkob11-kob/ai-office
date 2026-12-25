@@ -88,7 +88,7 @@ argument ของคำสั่ง: $ARGUMENTS
    - แสดงรายการ แยกเป็น "น่าจะเป็นไฟล์ลับ" กับ "ไม่แน่ใจ" แล้วถามว่าจะกันไฟล์ไหน ถ้าไม่เจอให้บอกว่าไม่เจอ
    - ใส่เฉพาะไฟล์ที่ผมเลือก ลงใน `permissions.deny` ของ `.claude/settings.json` ในโปรเจกต์ โดยไม่ลบค่าเดิม path เริ่มจาก root ของโปรเจกต์และขึ้นต้นด้วย `/` เช่น
    ```json
-   { "permissions": { "deny": ["Read(/.env)", "Read(/config/db_profiles.json)"] } }
+   { "permissions": { "deny": ["Read(/.env)", "Read(/config/credentials.json)"] } }
    ```
    - ห้ามใช้ pattern กว้างเกินไป เช่น `.env.*` เพราะจะกัน `.env.example` ไปด้วย
    - บอกผมว่ากฎนี้ไม่กันสคริปต์หรือโปรแกรมที่เปิดไฟล์เอง จึงยังต้องมีกฎห้ามใน `CLAUDE.md`

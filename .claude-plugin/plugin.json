@@ -1,6 +1,6 @@
 {
   "name": "ai-office",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "author": { "name": "sarawutkob11-kob" },
   "description": "ตั้งค่า AI Software House (pm, architect, developer, qa-tester, code-reviewer, bug-hunter) ให้โปรเจกต์ที่เปิดอยู่ด้วยคำสั่งเดียว"
 }
