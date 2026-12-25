@@ -28,13 +28,13 @@ claude plugin install ai-office --marketplace sarawutkob11-kob/ai-office
 /ai-office:setup
 ```
 
-ทำจนจบโดยไม่ถาม แล้วสรุปสิ่งที่สร้างและรายการ `TODO: ตรวจสอบ` และตั้งให้ Claude ถามก่อน `git commit` / `git push` ใน `.claude/settings.json` ของโปรเจกต์
+ทำจนจบโดยไม่ถาม แล้วสรุปสิ่งที่สร้างและรายการ `TODO: ตรวจสอบ` และตั้งให้ Claude ถามก่อน `git commit` / `git push` ใน `.claude/settings.json` ของโปรเจกต์ ถ้าเจอไฟล์ลับ (เช่น `.env`) จะถามว่าต้องการห้าม Claude อ่านไหม
 
 | คำสั่ง | ใช้เมื่อ |
 |---|---|
 | `/ai-office:setup` | ตั้งค่าโปรเจกต์ใหม่ |
 | `/ai-office:setup ถามก่อน` | ตั้งค่าโดยเลือกเองทุกข้อ |
-| `/ai-office:setup เพิ่ม debugger` | เพิ่ม agent เสริม (`debugger`, `refactorer`, `security-auditor`, `performance-engineer`, `release-engineer`, `support-engineer`) |
+| `/ai-office:setup เพิ่ม debugger` | เพิ่ม agent เสริม (`debugger`, `refactorer`, `security-auditor`, `performance-engineer`, `release-engineer`, `support-engineer`, `ux-designer`) |
 | `/ai-office:setup อัปเดต` | ดึงแม่แบบใหม่เข้าโปรเจกต์ที่ตั้งค่าไว้แล้ว (แสดงส่วนที่ต่างและถามก่อน) |
 
 หลังตั้งค่า ให้เปิด session ใหม่ (agent และ `CLAUDE.md` ที่เพิ่งสร้างจะโหลดตอนเริ่ม session)

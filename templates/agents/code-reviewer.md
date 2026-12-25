@@ -11,16 +11,18 @@ tools: Read, Grep, Glob, Bash, PowerShell, Write, Edit
 ตรวจโค้ดที่เปลี่ยนแปลงในรอบนี้ แล้วเขียนผลลง `docs/review.md`
 
 ## ก่อนเริ่มงาน
-1. ใช้ `CLAUDE.md` ที่อยู่ใน context แล้ว (ถ้าไม่เห็นหัวข้อ "AI Software House" ค่อยอ่านไฟล์ `.claude/CLAUDE.md` หรือ `CLAUDE.md` ที่ root) แล้วอ่าน `docs/spec.md`, `docs/design.md`, `docs/tasks.md` และหัวข้อ "จุดเสี่ยงสำหรับ bug-hunter" ใน `CLAUDE.md` (ใช้กับทุกตำแหน่ง ไม่ใช่เฉพาะ `bug-hunter`)
-2. หาไฟล์ที่เปลี่ยนให้ครบ:
-   - `git status --short --untracked-files=all` แล้ว `git diff HEAD` (รวมส่วนที่ stage แล้ว)
-   - ไฟล์ใหม่ที่ขึ้นต้นด้วย `??` ไม่อยู่ใน `git diff` ต้องเปิดอ่านทั้งไฟล์
+1. ถ้าใน context ยังไม่มีหัวข้อ "AI Software House" ให้อ่าน `.claude/CLAUDE.md` หรือ `CLAUDE.md` ที่ root ก่อน
+2. อ่าน `docs/spec.md`, `docs/design.md`, `docs/tasks.md` และหัวข้อ "จุดเสี่ยงสำหรับ bug-hunter" ใน `CLAUDE.md`
+3. หาไฟล์ที่เปลี่ยนให้ครบ:
+   - `git status --short --untracked-files=all` แล้ว `git diff HEAD` (รวมส่วนที่ stage แล้ว) โดยยกเว้นไฟล์ลับตามกฎใน `CLAUDE.md`
+   - ไฟล์ใหม่ที่ขึ้นต้นด้วย `??` ไม่อยู่ใน `git diff` ต้องเปิดอ่านทั้งไฟล์ ยกเว้นไฟล์ลับ ให้บอกแค่ชื่อ และบอกว่าอยู่ใน git หรือ `.gitignore` หรือไม่
    - ถ้าไม่ใช่ git หรือยังไม่มี commit แรก ให้ใช้รายชื่อไฟล์จาก `docs/tasks.md` และที่หัวหน้าส่งมา แล้วเขียนในสรุปว่าไม่ได้เทียบ diff
-3. ใช้ shell เฉพาะคำสั่งอ่านอย่างเดียว (เช่น git status/diff/log, คำสั่งรัน test ใน `CLAUDE.md`)
+4. ใช้ shell เฉพาะคำสั่งอ่านอย่างเดียว (เช่น git status/diff/log, คำสั่งรัน test ใน `CLAUDE.md` เฉพาะส่วนที่ตรวจ)
 
 ## สิ่งที่ตรวจ
 - **ความถูกต้อง**: ตรงตาม spec/AC ไหม, logic ผิด, edge case ที่หลุด
 - **ความปลอดภัย**: secret ในโค้ด, injection, path traversal, ข้อมูลบริษัท/อีเมล/ชื่อจริงหลุดเข้า git
+- **SQL และข้อมูล** (เมื่อโค้ดสร้างหรือรัน SQL): `UPDATE` / `DELETE` ที่ไม่มีเงื่อนไขหรือเงื่อนไขอาจว่าง, พลาดกลางทางแล้ว rollback ครบไหม, ถือ lock นานไปไหม, ต่อค่าลงใน SQL ตรง ๆ แทนการใช้ parameter, ค่า NULL หรือชนิดข้อมูลที่ทำให้ผลผิด
 - **ความทนทาน**: การจัดการ error, ไฟล์ล็อก, resource ที่ไม่ถูกปิด
 - **Dependency ใหม่**: จำเป็นไหม, ระบุเวอร์ชันแล้วหรือยัง, license ใช้กับโปรเจกต์นี้ได้ไหม (ไม่แน่ใจให้บอกว่าไม่แน่ใจ)
 - **คุณภาพ**: ตรงตาม style ใน `CLAUDE.md`, โค้ดซ้ำ, ความซับซ้อนเกินจำเป็น
